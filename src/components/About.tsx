@@ -61,6 +61,11 @@ export function About() {
                   <p className="mt-1 font-heading text-xs font-semibold uppercase tracking-[0.06em] text-[var(--accent-text)]">
                     {item.score}
                   </p>
+                  {item.note && (
+                    <p className="mt-1 text-[15px] font-medium text-[var(--muted)]">
+                      {item.note}
+                    </p>
+                  )}
                 </li>
               ))}
             </ol>

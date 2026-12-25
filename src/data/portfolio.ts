@@ -10,6 +10,7 @@ export interface EducationItem {
   degree: string;
   period: string;
   score: string;
+  note?: string;
 }
 
 export type LucideSkillIconName =
@@ -119,6 +120,7 @@ export const portfolio = {
       degree: "SSC",
       period: "March 2022",
       score: "100%",
+      note: "Joint state topper, Maharashtra SSC Board 2022",
     },
   ] satisfies EducationItem[],
   skills: [
