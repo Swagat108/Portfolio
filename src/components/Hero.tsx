@@ -48,8 +48,7 @@ export function Hero() {
 
             <a
               href={portfolio.resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
+              download="Swagat_Chougule_Resume.pdf"
               className="btn-interactive inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-transparent px-6 py-3 font-heading text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text)] hover:border-[var(--text)]"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />

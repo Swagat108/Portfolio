@@ -185,8 +185,7 @@ export function Navbar() {
             <ThemeToggle />
             <a
               href={portfolio.resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
+              download="Swagat_Chougule_Resume.pdf"
               onClick={() => setMenuOpen(false)}
               className="footer-link font-heading text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent-text)]"
             >

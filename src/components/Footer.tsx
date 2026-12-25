@@ -39,8 +39,7 @@ export function Footer() {
           </a>
           <a
             href={portfolio.resumePath}
-            target="_blank"
-            rel="noopener noreferrer"
+            download="Swagat_Chougule_Resume.pdf"
             className="footer-link font-heading text-xs font-semibold uppercase tracking-[0.08em] text-[var(--muted)] transition-colors hover:text-[var(--accent-text)]"
           >
             Resume
