@@ -1,0 +1,559 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F7F6F1;
+  --surface: #F7F6F1;
+  --text: #222222;
+  --muted: #57564F;
+  --border: #D3D1C9;
+  --accent: #FF4D00;
+  --accent-text: #B83800;
+  --logo: #8B3DFF;
+  --hm-0: #ECEAE2;
+  --hm-1: #E3D4FF;
+  --hm-2: #C29BFF;
+  --hm-3: #9D63FF;
+  --hm-4: #6E23DB;
+
+  /* Shared animation tokens */
+  --dur-hover: 150ms;
+  --dur-ui: 300ms;
+  --dur-reveal: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #121211;
+  --surface: #1A1A18;
+  --text: #EDEBE4;
+  --muted: #A8A69D;
+  --border: #33322E;
+  --accent: #FF6A2B;
+  --accent-text: #FF8A55;
+  --logo: #A46BFF;
+  --hm-0: #262521;
+  --hm-1: #3B2660;
+  --hm-2: #5B33A6;
+  --hm-3: #834EE8;
+  --hm-4: #B388FF;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Short colour cross-fade when the user explicitly toggles the theme */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning header,
+html.theme-transitioning footer,
+html.theme-transitioning article,
+html.theme-transitioning form,
+html.theme-transitioning input,
+html.theme-transitioning textarea,
+html.theme-transitioning button,
+html.theme-transitioning a,
+html.theme-transitioning li,
+html.theme-transitioning div {
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--dur-ui);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Hero load animations (progressive enhancement under html.js-motion) */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-photo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html.js-motion .hero-item {
+  opacity: 0;
+  animation: hero-rise var(--dur-reveal) var(--ease-out) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+html.js-motion .hero-photo {
+  opacity: 0;
+  animation: hero-photo-in var(--dur-reveal) var(--ease-out) both;
+  animation-delay: 120ms;
+}
+
+/* Hero photo hover (mouse devices only; trigger stays on stationary wrapper to avoid edge flicker) */
+.hero-photo-frame {
+  transform: translateY(0) scale(1);
+  transition:
+    transform 350ms var(--ease-out),
+    border-color 350ms var(--ease-out);
+}
+
+.hero-photo-outline {
+  transform: translate(0, 0);
+  transition: transform 350ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-photo-stage:hover .hero-photo-frame {
+    transform: translateY(-6px) scale(1.02);
+    border-color: var(--accent);
+  }
+
+  .hero-photo-stage:hover .hero-photo-outline {
+    transform: translate(4px, 4px);
+  }
+}
+
+/* Scroll reveal system (remains visible if JS fails or reduced motion is enabled) */
+.heading-subtitle {
+  background-image: linear-gradient(var(--text), var(--text));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 2px;
+  padding-bottom: 5px;
+}
+
+.difficulty-bar-fill {
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+html.js-motion .reveal .reveal-heading {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+}
+
+html.js-motion .reveal.is-visible .reveal-heading {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js-motion .reveal .heading-subtitle {
+  background-size: 0% 2px;
+  transition: background-size var(--dur-reveal) var(--ease-out) 120ms;
+}
+
+html.js-motion .reveal.is-visible .heading-subtitle {
+  background-size: 100% 2px;
+}
+
+html.js-motion .reveal .reveal-content {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out) 160ms,
+    transform var(--dur-reveal) var(--ease-out) 160ms;
+}
+
+html.js-motion .reveal.is-visible .reveal-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js-motion .reveal .stagger-item {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-ui) var(--ease-out) var(--stagger-delay, 0ms),
+    transform var(--dur-ui) var(--ease-out) var(--stagger-delay, 0ms),
+    border-color var(--dur-hover) var(--ease-out);
+}
+
+html.js-motion .reveal.is-visible .stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* GitHub heatmap column-by-column fade within 600ms */
+html.js-motion .reveal .heatmap-col {
+  opacity: 0;
+  transition: opacity 150ms var(--ease-out) var(--col-delay, 0ms);
+}
+
+html.js-motion .reveal.is-visible .heatmap-col {
+  opacity: 1;
+}
+
+/* LeetCode difficulty bar scale-in */
+html.js-motion .reveal .difficulty-bar-fill {
+  transform: scaleX(0);
+  transition: transform var(--dur-reveal) var(--ease-out) 220ms;
+}
+
+html.js-motion .reveal.is-visible .difficulty-bar-fill {
+  transform: scaleX(1);
+}
+
+/* Nav and footer underline grow-from-left */
+.nav-link,
+.footer-link {
+  position: relative;
+}
+
+.nav-link::after,
+.footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.nav-link[data-active="true"] {
+  color: var(--accent-text);
+}
+
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after,
+  .footer-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.nav-link:focus-visible::after,
+.footer-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Mobile menu fade/slide + staggered links */
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobile-link-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-menu-panel {
+  animation: mobile-menu-in var(--dur-ui) var(--ease-out) both;
+}
+
+.mobile-menu-link {
+  animation: mobile-link-in var(--dur-ui) var(--ease-out) both;
+  animation-delay: var(--menu-delay, 0ms);
+}
+
+/* Small button & arrow micro-interactions */
+.btn-interactive {
+  transition:
+    transform var(--dur-hover) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    background-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out),
+    opacity var(--dur-hover) var(--ease-out);
+}
+
+.btn-arrow {
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.btn-interactive:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-interactive:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-interactive:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .btn-interactive:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Theme icon half-turn */
+.theme-icon {
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+/* Project card hover (mouse devices only) and keyboard focus-within */
+.project-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    border-color var(--dur-hover) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+
+.project-card-topbar {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-ui) var(--ease-out);
+  pointer-events: none;
+}
+
+.project-card-title {
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.project-card-tag {
+  transition: border-color var(--dur-hover) var(--ease-out);
+}
+
+.project-card:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px -12px rgba(34, 34, 34, 0.14);
+}
+
+.dark .project-card:focus-within {
+  box-shadow: none;
+}
+
+.project-card:focus-within .project-card-topbar {
+  transform: scaleX(1);
+}
+
+.project-card:focus-within .project-card-title {
+  color: var(--accent-text);
+}
+
+.project-card:focus-within .project-card-tag {
+  border-color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 28px -12px rgba(34, 34, 34, 0.14);
+  }
+
+  .dark .project-card:hover {
+    box-shadow: none;
+  }
+
+  .project-card:hover .project-card-topbar {
+    transform: scaleX(1);
+  }
+
+  .project-card:hover .project-card-title {
+    color: var(--accent-text);
+  }
+
+  .project-card:hover .project-card-tag {
+    border-color: var(--muted);
+  }
+}
+
+/* Filter indicator pill */
+.filter-indicator {
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    width var(--dur-ui) var(--ease-out),
+    height var(--dur-ui) var(--ease-out);
+}
+
+/* View Transitions for project filtering */
+@keyframes project-card-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes project-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-group(project-filter-indicator) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-group(project-card-mystrymessage),
+::view-transition-group(project-card-project-camp-backend),
+::view-transition-group(project-card-vidtube) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(project-card-mystrymessage):only-child,
+::view-transition-old(project-card-project-camp-backend):only-child,
+::view-transition-old(project-card-vidtube):only-child {
+  animation: project-card-exit 150ms ease-out both;
+}
+
+::view-transition-new(project-card-mystrymessage):only-child,
+::view-transition-new(project-card-project-camp-backend):only-child,
+::view-transition-new(project-card-vidtube):only-child {
+  animation: project-card-enter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(project-card-mystrymessage):only-child {
+  animation-delay: 0ms;
+}
+
+::view-transition-new(project-card-project-camp-backend):only-child {
+  animation-delay: 60ms;
+}
+
+::view-transition-new(project-card-vidtube):only-child {
+  animation-delay: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js-motion .hero-item,
+  html.js-motion .hero-photo,
+  html.js-motion .reveal .reveal-heading,
+  html.js-motion .reveal .reveal-content,
+  html.js-motion .reveal .stagger-item,
+  html.js-motion .reveal .heatmap-col {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  html.js-motion .reveal .heading-subtitle {
+    background-size: 100% 2px;
+    transition: none;
+  }
+
+  html.js-motion .reveal .difficulty-bar-fill {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .mobile-menu-panel,
+  .mobile-menu-link {
+    animation: none;
+  }
+
+  .btn-interactive:hover,
+  .btn-interactive:active,
+  .btn-interactive:hover .btn-arrow,
+  .hero-photo-stage:hover .hero-photo-frame,
+  .hero-photo-stage:hover .hero-photo-outline,
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: none;
+  }
+
+  .project-card-topbar {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+
+  .project-card:hover .project-card-topbar,
+  .project-card:focus-within .project-card-topbar {
+    opacity: 1;
+  }
+
+  .filter-indicator,
+  .theme-icon {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
