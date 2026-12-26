@@ -64,6 +64,14 @@ export function Hero() {
               Currently
             </p>
             <div className="mt-3 flex items-start gap-[14px]">
+              <Image
+                src={portfolio.currentExperience.logoPath}
+                alt=""
+                width={48}
+                height={48}
+                aria-hidden="true"
+                className="h-12 w-12 shrink-0 rounded-[10px] border border-transparent bg-black object-cover dark:border-[var(--border)]"
+              />
               <div className="min-w-0">
                 <p className="text-[16px] font-semibold leading-snug text-[var(--text)] sm:text-[17px]">
                   {portfolio.currentExperience.role}
