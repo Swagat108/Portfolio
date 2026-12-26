@@ -307,7 +307,7 @@ export const portfolio = {
         "shadcn/ui",
       ],
       liveUrl: "",
-      repoUrl: "",
+      repoUrl: "https://github.com/Swagat108/MystryMessage",
     },
     {
       id: "project-camp-backend",
