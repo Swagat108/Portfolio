@@ -63,7 +63,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text)] transition-colors hover:text-[var(--accent-text)]"
+                className="ml-auto inline-flex items-center gap-1.5 font-heading text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text)] transition-colors hover:text-[var(--accent-text)]"
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
                 <span>GitHub</span>

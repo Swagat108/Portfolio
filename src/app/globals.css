@@ -461,6 +461,7 @@ html.js-motion .reveal.is-visible .difficulty-bar-fill {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+::view-transition-group(project-card-oneatlas),
 ::view-transition-group(project-card-mystrymessage),
 ::view-transition-group(project-card-project-camp-backend),
 ::view-transition-group(project-card-vidtube) {
@@ -468,28 +469,34 @@ html.js-motion .reveal.is-visible .difficulty-bar-fill {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+::view-transition-old(project-card-oneatlas):only-child,
 ::view-transition-old(project-card-mystrymessage):only-child,
 ::view-transition-old(project-card-project-camp-backend):only-child,
 ::view-transition-old(project-card-vidtube):only-child {
   animation: project-card-exit 150ms ease-out both;
 }
 
+::view-transition-new(project-card-oneatlas):only-child,
 ::view-transition-new(project-card-mystrymessage):only-child,
 ::view-transition-new(project-card-project-camp-backend):only-child,
 ::view-transition-new(project-card-vidtube):only-child {
   animation: project-card-enter 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-::view-transition-new(project-card-mystrymessage):only-child {
+::view-transition-new(project-card-oneatlas):only-child {
   animation-delay: 0ms;
 }
 
-::view-transition-new(project-card-project-camp-backend):only-child {
+::view-transition-new(project-card-mystrymessage):only-child {
   animation-delay: 60ms;
 }
 
-::view-transition-new(project-card-vidtube):only-child {
+::view-transition-new(project-card-project-camp-backend):only-child {
   animation-delay: 120ms;
+}
+
+::view-transition-new(project-card-vidtube):only-child {
+  animation-delay: 180ms;
 }
 
 @media (prefers-reduced-motion: reduce) {

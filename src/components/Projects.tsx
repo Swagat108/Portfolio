@@ -205,7 +205,7 @@ export function Projects() {
           style={
             gridMinHeight !== null ? { minHeight: `${gridMinHeight}px` } : undefined
           }
-          className="reveal-content mt-12 grid grid-cols-1 content-start gap-6 lg:grid-cols-3 lg:items-stretch"
+          className="reveal-content mt-12 grid grid-cols-1 content-start gap-6 md:grid-cols-2 md:items-stretch"
         >
           {visibleProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />

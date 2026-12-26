@@ -279,6 +279,16 @@ export const portfolio = {
   projectFilters: ["All", "Full-Stack", "Backend"] as const,
   projects: [
     {
+      id: "oneatlas",
+      title: "OneAtlas",
+      category: "Full-Stack",
+      description:
+        "AI model discovery and intelligence platform. Search, compare and rank LLMs across labs and providers with real pricing, context windows and benchmarks. Built with Next.js, TypeScript, Prisma and PostgreSQL.",
+      tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+      liveUrl: "https://oneatlas-rho-two.vercel.app/",
+      repoUrl: "https://github.com/Swagat108/OneAtlas",
+    },
+    {
       id: "mystrymessage",
       title: "MystryMessage",
       category: "Full-Stack",
@@ -316,17 +326,17 @@ export const portfolio = {
         "Nodemailer",
       ],
       liveUrl: "",
-      repoUrl: "",
+      repoUrl: "https://github.com/Swagat108/Project_Camp_Backend",
     },
     {
       id: "vidtube",
-      title: "Vidtube",
+      title: "VidTube",
       category: "Backend",
       description:
         "YouTube-like backend with authentication using JWT, bcrypt, and access/refresh tokens. Includes video upload, likes and dislikes, comments, replies, and subscriptions.",
       tags: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "bcrypt"],
       liveUrl: "",
-      repoUrl: "",
+      repoUrl: "https://github.com/Swagat108/VidTube",
     },
   ] satisfies ProjectItem[],
   codingProfiles: [
