@@ -237,6 +237,10 @@ export const portfolio = {
           icon: { kind: "image", src: "/icons/gemini.svg" },
         },
         {
+          name: "Microsoft Copilot",
+          icon: { kind: "image", src: "/icons/microsoftcopilot.svg" },
+        },
+        {
           name: "GitHub Copilot",
           icon: {
             kind: "image",
